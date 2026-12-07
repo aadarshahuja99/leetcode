@@ -20,10 +20,8 @@ class Solution {
         {
             if(nums[i] > nums[peakIdx])
             {
-                if(nextGreater == nums.length || nums[i] < nums[nextGreater])
-                {
-                    nextGreater = i;
-                }
+                nextGreater = i;
+                break;
             }
         }
         int temp = nums[nextGreater];
