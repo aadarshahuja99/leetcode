@@ -8,11 +8,7 @@ class Solution {
             int mid = start + (end-start)/2;
             if(nums[start] == nums[mid] && nums[mid] == nums[end])
             {
-                int current = nums[mid];
-                if(current < min)
-                {
-                    min = current;
-                }
+                min = Math.min(min, nums[mid]);
                 start++;
                 end--;
                 continue;
@@ -21,21 +17,13 @@ class Solution {
             if(nums[mid] > nums[end])
             {
                 // check if the min of the sorted half is a potential answer
-                int current = nums[start];
-                if(current < min)
-                {
-                    min = current;
-                }
+                min = Math.min(min, nums[start]);
                 // move in the unsorted half
                 start = mid+1;
             }
             else
             {
-                int current = nums[mid];
-                if(current < min)
-                {
-                    min = current;
-                }
+                min = Math.min(min, nums[mid]);
                 end = mid-1;
             }
         }
