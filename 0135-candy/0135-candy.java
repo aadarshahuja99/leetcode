@@ -7,7 +7,7 @@ class Solution {
             return 1;
         }
         int[] candies = new int[n];
-        candies[0] = ratings[0] > ratings[1] ? 2 : 1;
+        candies[0] = 1;
         for(int i=1; i<n; i++)
         {
             if(ratings[i] > ratings[i-1])
