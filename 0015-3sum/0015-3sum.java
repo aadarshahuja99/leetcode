@@ -4,67 +4,6 @@ class Solution {
         Arrays.sort(clone);
         int n = nums.length;
         return kSumHelper(0, n-1, 0, 3, clone);
-        // ArrayList<List<Integer>> ans = new ArrayList<>();
-        // for(int i=0; i<n;)
-        // {
-        //     int j=i+1;
-        //     int k=n-1;
-        //     int target = clone[i];
-        //     while(j < k)
-        //     {
-        //         if(clone[j] + clone[k] + target == 0)
-        //         {
-        //             //valid candidate found
-        //             var list = new ArrayList<Integer>();
-        //             list.add(clone[i]);
-        //             list.add(clone[j]);
-        //             list.add(clone[k]);
-        //             ans.add(list);
-        //             // look for a value other than clone[k]
-        //             int temp = k-1;
-        //             while(temp >= 0 && clone[temp] == clone[k])
-        //             {
-        //                 temp--;
-        //             }
-        //             k = temp;
-        //             // look for a value other than clone[j]
-        //             temp = j+1;
-        //             while(temp < n && clone[temp] == clone[j])
-        //             {
-        //                 temp++;
-        //             }
-        //             j = temp;
-        //         }
-        //         else if(clone[j] + clone[k] + target < 0)
-        //         {
-        //             // move to the next value that is greater than clone[j] as there can be duplicates with the same value as clone[j]
-        //             int temp = j+1;
-        //             while(temp < n && clone[temp] == clone[j])
-        //             {
-        //                 temp++;
-        //             }
-        //             j = temp;
-        //         }
-        //         else
-        //         {
-        //             // move to the next value that is lesser than clone[k] as there can be duplicates with the same value as clone[k]
-        //             int temp = k-1;
-        //             while(temp >= 0 && clone[temp] == clone[k])
-        //             {
-        //                 temp--;
-        //             }
-        //             k = temp;
-        //         }
-        //     }
-        //     // once all the valid combinations are found for the current value of clone[i], skip all other elements with the same value to avoid duplicate processing
-        //     int t = i+1;
-        //     while(t < n && clone[t] == clone[i])
-        //     {
-        //         t++;
-        //     }
-        //     i = t;
-        // }
-        // return ans;
     }
     private List<List<Integer>> kSumHelper(int start, int end, int target, int k, int[] nums)
     {
@@ -77,8 +16,7 @@ class Solution {
         {
             return twoSumHelper(start, end, target, nums);
         }
-        int n = nums.length;
-        for(int i=0; i<n; i++)
+        for(int i=start; i<=end; i++)
         {
             if(i > start && nums[i] == nums[i-1])
             {
