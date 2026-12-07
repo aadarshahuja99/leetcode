@@ -5,7 +5,6 @@ class Solution {
         int maxSoFarFromLeft = nums[0];
         int[] rightMax = new int[n];
         rightMax[n-1] = 0;
-        Stack<Integer> stack = new Stack<>();
         int ans = 0;
         for(int i=n-2; i>=0; i--)
         {
