@@ -1,7 +1,7 @@
 class Solution {
     public int maxEvents(int[][] events) {
         Arrays.sort(events, (a,b) -> {
-            return a[0] == b[0] ? a[1] - b[1] : a[0] - b[0];
+            return a[0] - b[0];
         });
         int n = events.length;
         int ans = 0;
