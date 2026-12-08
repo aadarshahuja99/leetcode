@@ -6,7 +6,7 @@ class Solution {
             charCounts[c - 'a']++;
         }
         int maxCount = 0, letter = 0;
-        for (int i = 0; i < charCounts.length; i++) {
+        for (int i = 0; i < 26; i++) {
             if (charCounts[i] > maxCount) {
                 maxCount = charCounts[i];
                 letter = i;
@@ -17,14 +17,12 @@ class Solution {
         }
         var ans = new char[s.length()];
         int index = 0;
-
         // Place the most frequent letter
         while (charCounts[letter] > 0) {
             ans[index] = (char) (letter + 'a');
             index += 2;
             charCounts[letter]--;
         }
-
         // Place rest of the letters in any order
         for (int i = 0; i < 26; i++) {
             while (charCounts[i] > 0) {
@@ -37,7 +35,6 @@ class Solution {
                 charCounts[i]--;
             }
         }
-
-        return String.valueOf(ans);
+        return new String(ans);
     }
 }
