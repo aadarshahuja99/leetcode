@@ -15,8 +15,8 @@ class MyCalendarTwo {
             current += activeEvents.getValue();
             if(current > 2)
             {
-                map.replace(start, map.get(start)-1);
-                map.replace(end, map.get(end)+1);
+                map.put(start, map.get(start)-1);
+                map.put(end, map.get(end)+1);
                 return false;
             }
         }
