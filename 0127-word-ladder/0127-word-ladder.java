@@ -1,5 +1,6 @@
 class Solution {
     public int ladderLength(String beginWord, String endWord, List<String> words) {
+        // Same question as minimum genetic mutation
         Queue<String> q = new LinkedList<>();
         int distance = 0;
         q.add(beginWord);
