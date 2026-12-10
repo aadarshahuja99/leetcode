@@ -9,7 +9,6 @@ class Solution {
         Queue<String> queue = new LinkedList<>();
         queue.add(startGene);
         int moves = 0;
-        char[] chars = new char[] { 'A','C','G','T' };
         while(queue.size() > 0)
         {
             int size = queue.size();
