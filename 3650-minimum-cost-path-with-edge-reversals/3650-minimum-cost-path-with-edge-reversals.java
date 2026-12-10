@@ -27,15 +27,19 @@ class Solution {
                 continue;
             }
             vis[node] = true;
+            if(node == n-1)
+            {
+                return distances[node];
+            }
             for(int[] next : adj.get(node))
             {
                 if(d + next[1] < distances[next[0]])
                 {
                     distances[next[0]] = d + next[1];
-                    pq.add(new int[] { d + next[1], next[0] });
+                    pq.add(new int[] { distances[next[0]], next[0] });
                 }
             }
         }
-        return distances[n-1] == Integer.MAX_VALUE ? -1 : distances[n-1];
+        return -1;
     }
 }
