@@ -39,7 +39,7 @@ class Solution {
                     }
                     arr[j] = c;
                     // decrease
-                    int prev = ((c - '0') - 1 + 10)%10; 
+                    int prev = Math.floorMod((c - '0') - 1, 10); 
                     arr[j] = (char)(prev+'0');
                     String prevString = new String(arr);
                     if(!vis.contains(prevString) && !badSet.contains(prevString))
