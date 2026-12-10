@@ -34,11 +34,11 @@ class Solution {
         Map<String,Integer> h= new HashMap<>();
         for(int i=0;i<n;i++){
             for(int j=1;j<accounts.get(i).size();j++){
-                String temp= accounts.get(i).get(j);
-                if(!h.containsKey(temp)){
-                    h.put(temp,i);
+                String mail= accounts.get(i).get(j);
+                if(!h.containsKey(mail)){
+                    h.put(mail,i);
                 }else{
-                    ds.union(i,h.get(temp));
+                    ds.union(i,h.get(mail));
                 }
             }
         }
