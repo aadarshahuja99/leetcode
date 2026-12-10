@@ -2,9 +2,9 @@ class Solution {
     public int countSubIslands(int[][] grid1, int[][] grid2) {
         int[][] visited = new int[grid1.length][grid1[0].length];
         int count = 0;
-        for(int i=0; i<grid1.length; i++)
+        for(int i=0; i<grid2.length; i++)
         {
-            for(int j=0; j<grid1[0].length; j++)
+            for(int j=0; j<grid2[0].length; j++)
             {
                 if(visited[i][j] == 0 && grid2[i][j] == 1)
                 {
