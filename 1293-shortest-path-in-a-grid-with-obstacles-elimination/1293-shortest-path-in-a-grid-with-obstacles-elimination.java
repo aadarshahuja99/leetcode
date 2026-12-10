@@ -28,7 +28,7 @@ class Solution {
                 }
                 int addedCost = grid[nr][nc];
                 int newCostToReachNewNode = addedCost + currentObs;
-                if(newCostToReachNewNode <= k && !v[nr][nc][currentObs + addedCost])
+                if(newCostToReachNewNode <= k && !v[nr][nc][newCostToReachNewNode])
                 {
                     v[nr][nc][newCostToReachNewNode] = true;
                     q.add(new int[] { nr, nc, newCostToReachNewNode, current+1 });
