@@ -15,10 +15,10 @@
  */
 class Solution {
     public TreeNode insertIntoBST(TreeNode root, int val) {
-        // always insert at the correct possible leaf
-        TreeNode newNode = new TreeNode(val);
         if(root == null)
         {
+            // always insert at the correct possible leaf
+            TreeNode newNode = new TreeNode(val);
             return newNode;
         }
         if(root.val > val)
