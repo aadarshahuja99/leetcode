@@ -38,7 +38,7 @@ class Solution {
             return new int[]{u, v};
         } 
         
-        /* Handle with the cyclic problem when we remove the right edge. */
+        /* No cycle formed and we had initially chosen to remove the correct edge */
         return edges[edgeRemoved];
     }
     
