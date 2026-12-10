@@ -32,7 +32,7 @@ class Solution {
         }
         private int findParent(int u)
         {
-            return (parent[u] == u ? u : findParent(parent[u]));
+            return parent[u] = (parent[u] == u ? u : findParent(parent[u]));
         }
         public void union(int u, int v)
         {
@@ -44,7 +44,7 @@ class Solution {
             }
             size[uParent] = Math.max(size[uParent], 1);
             size[vParent] = Math.max(size[vParent], 1);
-            if(size[uParent] > size[vParent])
+            if(size[uParent] >= size[vParent])
             {
                 parent[vParent] = uParent;
                 size[uParent] += size[vParent];
