@@ -25,13 +25,12 @@ class Solution {
         {
             if(current.left != null)
             {
-                TreeNode leftSubtree = current.left;
-                TreeNode iterator = leftSubtree;
-                while(iterator.right != null)
+                TreeNode inorderPredecessor = current.left;
+                while(inorderPredecessor.right != null)
                 {
-                    iterator = iterator.right;
+                    inorderPredecessor = inorderPredecessor.right;
                 }
-                iterator.right = current.right;
+                inorderPredecessor.right = current.right;
                 current.right = current.left;
                 current.left = null;
             }
