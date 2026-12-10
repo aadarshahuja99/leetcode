@@ -22,6 +22,7 @@ class Solution {
         // Initialize the first layer of leaves
         ArrayList<Integer> leaves = new ArrayList<>();
         for (int i = 0; i < n; i++) {
+            // diff from usual Kahn's algo: If out-degree is zero is being checked here
             if (neighbors.get(i).size() == 1)
                 leaves.add(i);
         }
