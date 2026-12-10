@@ -2,14 +2,14 @@ class Solution {
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
         int m = image.length;
         int n = image[0].length;
-        Queue<int[]> q = new LinkedList<>();
-        q.add(new int[] { sr, sc });
-        int[][] DIRS = {{0,1}, {0,-1}, {1,0}, {-1,0}};
         int initialColor = image[sr][sc];
         if(initialColor == color)
         {
             return image;
         }
+        Queue<int[]> q = new LinkedList<>();
+        q.add(new int[] { sr, sc });
+        int[][] DIRS = {{0,1}, {0,-1}, {1,0}, {-1,0}};
         image[sr][sc] = color;
         while(q.size() > 0)
         {
