@@ -10,18 +10,21 @@ class Solution {
             ds.union(pair.get(0), pair.get(1));
         }
         var groups = ds.getGroups();
-        char[] sortedString = new char[n];
+        char[] sortedString = s.toCharArray();
         for(List<Integer> group : groups)
         {
             char[] chars = new char[group.size()];
             int it = 0;
+            // subsequence of indices that belong to the same group
             for(int idx : group)
             {
                 chars[it] = s.charAt(idx);
                 it++;
             }
+            // smallest possible subsequence of indices that belong to the same group as we have sorted it
             Arrays.sort(chars);
             it = 0;
+            // update the actual string with the smallest possible subsequence
             for(int idx : group)
             {
                 sortedString[idx] = chars[it];
