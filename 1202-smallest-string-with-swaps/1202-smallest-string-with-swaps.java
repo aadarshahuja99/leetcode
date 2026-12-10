@@ -10,7 +10,7 @@ class Solution {
             ds.union(pair.get(0), pair.get(1));
         }
         var groups = ds.getGroups();
-        char[] sortedString = s.toCharArray();
+        char[] originalString = s.toCharArray();
         for(List<Integer> group : groups)
         {
             char[] chars = new char[group.size()];
@@ -18,7 +18,7 @@ class Solution {
             // subsequence of indices that belong to the same group
             for(int idx : group)
             {
-                chars[it] = s.charAt(idx);
+                chars[it] = originalString[idx];
                 it++;
             }
             // smallest possible subsequence of indices that belong to the same group as we have sorted it
@@ -27,11 +27,11 @@ class Solution {
             // update the actual string with the smallest possible subsequence
             for(int idx : group)
             {
-                sortedString[idx] = chars[it];
+                originalString[idx] = chars[it];
                 it++;
             }
         }
-        return new String(sortedString);
+        return new String(originalString);
     }
     class DisjointSet
     {
